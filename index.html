@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bookmark</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="description" content="A thumbnail list of the links you save.">
+<meta name="theme-color" content="#0a0a09">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Bookmark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0a09;--red:#d9504c;--soft:#ff8a82;--ink:#f6f1f0;--dim:#b0a5a4;--line:#ffffff1f;
+--head:Anton,"Arial Narrow",Impact,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+#sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(#ffffff2e 1px,#0000 1.3px) 0 0/16px 16px;--m:radial-gradient(90% 60% at 100% 0,#000,#0000),radial-gradient(100% 60% at 0 100%,#000,#0000);-webkit-mask:var(--m);mask:var(--m)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+h1,h2,p,ul,ol{margin:0;padding:0;font-weight:400}ul{list-style:none}
+h1,h2{font-family:var(--head);text-transform:uppercase;letter-spacing:.01em;line-height:1.12}
+input{font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:#0000004d;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;height:48px;outline:0}
+input::placeholder{color:#968b8a}input:focus{border-color:var(--red);box-shadow:0 0 0 3px #d9504c33}
+input[type=search]::-webkit-search-cancel-button{filter:invert(1)}
+:focus-visible{outline:2px solid var(--soft);outline-offset:2px}input:focus-visible{outline:0}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:14px;display:flex;align-items:center;gap:12px}
+h1{font-size:34px;flex:1}
+.txt{min-height:44px;padding:0 6px;color:var(--soft);font-size:15px;font-weight:500}
+main{flex:1;padding-bottom:20px}
+#find{margin-bottom:16px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(158px,100%),1fr));gap:18px 12px}
+@media(min-width:700px){#list{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 18px}}
+#list li{position:relative}
+#list a{display:block;color:inherit;text-decoration:none;border-radius:16px}
+.pic{position:relative;display:grid;place-items:center;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(170deg,#ffffff14,#ffffff08)}
+.pic b{font:400 44px/1 var(--head);text-transform:uppercase;color:#ffffff59}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:9px;font-size:15px;line-height:1.35;font-weight:500;overflow-wrap:anywhere}
+.s{display:block;margin-top:3px;font:13px/1.4 var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.new .pic{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.x{position:absolute;top:0;right:0;width:44px;height:44px;display:grid;place-items:center}
+.x i{width:28px;height:28px;border-radius:50%;background:#0a0a09c7;border:1px solid #ffffff33;display:grid;place-items:center}
+.x svg{width:14px;height:14px}
+#empty{max-width:400px;margin:9vh auto 0;text-align:center}
+#empty svg{width:56px;height:56px;margin:0 auto 16px;color:var(--red);stroke-width:1.2}
+#empty h2{font-size:28px;margin-bottom:8px}#empty p{color:var(--dim)}
+.btn{min-height:50px;padding:0 22px;border-radius:15px;font:17px var(--head);text-transform:uppercase;letter-spacing:.02em;border:1px solid var(--line);background:#ffffff0a}
+.red{background:#c23f3c;border-color:#ff8a8266;color:#fff}
+#empty .btn{margin-top:20px}
+#add{position:sticky;bottom:0;background:linear-gradient(#0a0a0900,#0a0a09 24px);padding-top:24px;padding-bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px}
+#add button{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;border:1px solid #ff8a8266}
+#toast{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:10px;min-height:48px;padding:2px 16px;border-radius:15px;background:#242120;border:1px solid #ffffff33}
+dialog{color:inherit;background:#141312;border:1px solid var(--line);border-radius:24px;width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:20px;overflow:auto}
+dialog::backdrop{background:#000000b3}
+dialog .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}.hd h2{flex:1;font-size:26px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
+.seg button{min-height:44px;border-radius:13px;border:1px solid var(--line);font-weight:500}
+.seg [aria-pressed=true]{background:#d9504c38;border-color:var(--red)}
+ol{padding-left:22px;display:grid;gap:10px}ol li::marker{color:var(--soft)}
+code{display:block;margin:6px 0;padding:10px 12px;border-radius:12px;background:#0000004d;border:1px solid var(--line);font:13px/1.5 var(--mono);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.note{color:var(--dim);font-size:14px;margin-top:14px}
+#install{width:100%;margin-bottom:14px}
+.set{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+.set label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.set label input{width:24px;height:24px;accent-color:var(--red);flex:none}
+.set .row{display:flex;gap:8px;margin-top:10px}.row .btn{flex:1;font-size:15px;padding:0 8px}
+</style></head><body>
+<div id="sky"></div>
+<header class="wrap"><h1>Bookmark</h1><button class="txt" id="setup">Phone setup</button></header>
+<main class="wrap">
+  <input id="find" type="search" placeholder="Search your links" aria-label="Search your links" autocomplete="off" hidden>
+  <ul id="list"></ul>
+  <p id="none" class="note" hidden>No saved link matches that.</p>
+  <div id="empty" hidden>
+    <svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>
+    <h2>No links yet</h2>
+    <p>Paste a link below, or set up your phone to save the page you're on from its share menu.</p>
+    <button class="btn red" id="setup2">Set up my phone</button>
+  </div>
+</main>
+<form id="add" class="wrap"><input id="link" type="text" inputmode="url" placeholder="Paste a link" aria-label="Paste a link" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="red" aria-label="Save link"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></form>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="hd"><h2 id="dt">Phone setup</h2><button class="txt" id="close">Close</button></div>
+  <div class="seg"><button id="tabA" type="button">Android</button><button id="tabI" type="button">iPhone</button></div>
+  <div id="android">
+    <button class="btn red" id="install" hidden>Install Bookmark</button>
+    <ol>
+      <li>Open this page in Chrome. Tap the ⋮ menu, then <b>Add to Home screen</b> and <b>Install</b>.</li>
+      <li>On any web page, tap the web address, then the share icon beside it.</li>
+      <li>Choose <b>Bookmark</b>. The page saves itself.</li>
+    </ol>
+    <p class="note">If Bookmark isn't in the first row, tap <b>More</b>. The icon can take a minute to appear after installing.</p>
+  </div>
+  <div id="iphone" hidden>
+    <ol>
+      <li>Open the <b>Shortcuts</b> app, tap <b>+</b> and name it <b>Bookmark</b>. Pick a bookmark icon if you like.</li>
+      <li>Add the action <b>Open URLs</b>. Paste this in its box, then add <b>Shortcut Input</b> straight after the #.
+        <code id="addr"></code><button class="txt" id="copy" type="button">Copy</button></li>
+      <li>Tap the <b>ⓘ</b>, turn on <b>Show in Share Sheet</b>, and accept only <b>URLs</b> and <b>Safari web pages</b>.</li>
+      <li>On any page in Safari, tap Share, then <b>Bookmark</b>. The page saves itself.</li>
+    </ol>
+    <p class="note">For a Home Screen icon, use Share, <b>Add to Home Screen</b>, and turn <b>Open as Web App</b> off. Left on, the icon keeps a separate list from the one your shortcut saves to.</p>
+    <p class="note">Safari can clear a site's saved data if you don't use the site for a while, so keep a backup.</p>
+  </div>
+  <div class="set">
+    <label for="meta">Get pictures<input id="meta" type="checkbox"></label>
+    <p class="note" style="margin-top:0">Sends each link you save to WordPress.com's free screenshot service. The list itself stays on this device, and pages behind a login show their sign-in screen.</p>
+    <div class="row"><button class="btn" id="save" type="button">Back up</button><button class="btn" id="load" type="button">Restore</button></div>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+</dialog>
+<script>
+{
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const K='bookmark-links-1',KM='bookmark-meta-off';
+let memory=[],blocked=false,fresh=null;
+const read=()=>{if(blocked)return memory;try{const a=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(a)?a:[]}catch{return memory}};
+const write=a=>{memory=a;try{localStorage.setItem(K,JSON.stringify(a));blocked=false}catch{blocked=true;toast("Couldn't save. This browser is blocking storage.")}};
+const metaOn=()=>{try{return !localStorage.getItem(KM)}catch{return true}};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return ''}};
+
+/* With no title to go on, reads one from the address: /my-first-post -> My first post */
+function guess(u){
+  try{const p=decodeURIComponent(new URL(u).pathname).split('/').filter(Boolean).pop()||'';
+    const w=p.replace(/\.\w{2,5}$/,'').replace(/[-_+]+/g,' ').trim();
+    return /^[^\d]*[a-z]{3,}.* .*[a-z]{3,}/i.test(w)?w[0].toUpperCase()+w.slice(1):''}catch{return ''}
+}
+
+/* Finds a web address in whatever was pasted or shared. Only http(s) is accepted. */
+function clean(s){
+  s=String(s||'').trim();
+  let m=s.match(/https?:\/\/[^\s<>"]+/i)?.[0];
+  if(m&&m!==s)m=m.replace(/[.,;:!?'\]]+$/,'').replace(/\)+$/,x=>m.includes('(')?x:'');
+  if(!m&&/^[^\s\/:@]+\.[a-z]{2,}([\/:?#]\S*)?$/i.test(s))m='https://'+s;
+  try{const u=new URL(m);return /^https?:$/.test(u.protocol)?u.href:null}catch{return null}
+}
+
+let timer;
+function toast(msg,undo){
+  const t=$('toast');t.textContent=msg;
+  if(undo){const b=document.createElement('button');b.className='txt';b.textContent='Undo';b.onclick=()=>{undo();t.hidden=true};t.append(b)}
+  t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,5000);
+}
+
+function save(raw,title){
+  const u=clean(raw);
+  if(!u){toast("That doesn't look like a web link.");return false}
+  const a=read(),old=a.find(x=>x.u===u);
+  const x=old||{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),u,t:String(title||'').trim().slice(0,300)};
+  x.at=Date.now();
+  write([x,...a.filter(y=>y!==old)]);
+  fresh=x.id;$('find').value='';draw();scrollTo(0,0);
+  if(!blocked)toast(old?'Already saved. Moved to the top.':'Saved');
+  navigator.storage?.persist?.().catch(()=>{});
+  fill();return true;
+}
+function remove(id){
+  const a=read(),i=a.findIndex(x=>x.id===id);if(i<0)return;
+  const x=a[i];write(a.filter(y=>y.id!==id));draw();
+  toast('Removed',()=>{const b=read();b.splice(Math.min(i,b.length),0,x);write(b);draw()});
+}
+
+function draw(){
+  const all=read(),q=$('find').value.trim().toLowerCase();
+  const a=q?all.filter(x=>(x.t+' '+guess(x.u)+' '+x.u).toLowerCase().includes(q)):all;
+  $('find').hidden=all.length<5&&!q;$('empty').hidden=!!all.length;$('none').hidden=!q||!!a.length;
+  $('list').innerHTML=a.map(x=>{const h=host(x.u),t=x.t||guess(x.u)||h;
+    return `<li class="${x.id===fresh?'new':''}"><a href="${E(x.u)}" target="_blank" rel="noopener noreferrer"><span class="pic" data-pic="${E(x.id)}"><b>${E(h[0]||'?')}</b>${x.p?`<img src="${E(x.p)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span><span class="t">${E(t)}</span><span class="s">${E(h)}</span></a><button class="x" data-id="${E(x.id)}" aria-label="Remove ${E(t)}"><i><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></i></button></li>`}).join('');
+}
+$('list').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+const pic=s=>/^https:\/\/(s\.wordpress\.com\/mshots|i\.ytimg\.com)\//.test(s||'')?s:'';
+$('list').addEventListener('click',e=>{const b=e.target.closest('.x');if(b)remove(b.dataset.id)});
+
+/* Pictures. YouTube links use the video's own picture; everything else gets a
+   screenshot from WordPress.com's mShots, which draws a new page over a few
+   seconds and sends a smaller "in progress" picture until then. */
+const THUMBS='bookmark-thumbs-1',W=640,H=400;
+const local=h=>!h.includes('.')||/^(\d+\.){3}\d+$|\.(local|internal|lan|home)$|^\[/.test(h);
+const video=u=>{const v=new URL(u),h=host(u);return (/(^|\.)youtube\.com$/.test(h)?v.searchParams.get('v')||v.pathname.match(/^\/(?:shorts|live)\/([\w-]+)/)?.[1]:h==='youtu.be'?v.pathname.slice(1):'')?.match(/^[\w-]{11}$/)?.[0]};
+const shot=u=>{if(local(new URL(u).hostname))return '';const v=video(u);return v?`https://i.ytimg.com/vi/${v}/hqdefault.jpg`:`https://s.wordpress.com/mshots/v1/${encodeURIComponent(u)}?w=${W}&h=${H}`};
+const patch=(id,o)=>{const a=read(),x=a.find(y=>y.id===id);if(x){Object.assign(x,o);write(a)}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const probe=src=>new Promise(r=>{const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>r(i.naturalWidth);i.onerror=()=>r(0);i.src=src});
+const show=(id,src)=>{const s=$('list').querySelector(`[data-pic="${CSS.escape(id)}"]`);if(!s||s.querySelector('img'))return;const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onerror=()=>i.remove();i.src=src;s.append(i)};
+const active=new Set();
+async function picture(x){
+  if(active.has(x.id))return;active.add(x.id);
+  const src=shot(x.u),yt=/ytimg/.test(src);
+  try{for(const wait of yt?[0]:[0,4,8,15,30]){
+    await sleep(wait*1000);
+    if(!metaOn()||!read().some(y=>y.id===x.id))return;
+    const url=wait?src+'&r='+wait:src,w=await probe(url);
+    if(yt?w>120:w===W){patch(x.id,{p:url});show(x.id,url);
+      /* keep a copy so the picture is there offline */
+      caches?.open(THUMBS).then(async c=>c.put(url,await fetch(url,{mode:'no-cors',referrerPolicy:'no-referrer'}))).catch(()=>{});return}
+  }}finally{active.delete(x.id)}
+}
+const tried=new Set();
+function fill(){
+  if(!metaOn()||!navigator.onLine)return;
+  for(const x of read()){if(active.size>=4)break;if(x.p||tried.has(x.id)||!shot(x.u))continue;tried.add(x.id);picture(x).then(fill)}
+}
+
+$('add').onsubmit=e=>{e.preventDefault();const i=$('link');if(!i.value.trim()){i.focus();return}if(save(i.value)){i.value='';i.blur()}};
+$('find').oninput=draw;
+addEventListener('storage',e=>{if(e.key===K){draw();fill()}});
+addEventListener('online',fill);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();fill()}});
+
+/* Setup */
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const base=location.origin+location.pathname.replace(/index\.html$/,'');
+const tab=i=>{$('iphone').hidden=!i;$('android').hidden=i;$('tabI').setAttribute('aria-pressed',i);$('tabA').setAttribute('aria-pressed',!i)};
+$('addr').textContent=base+'#';tab(ios);$('meta').checked=metaOn();
+$('tabA').onclick=()=>tab(false);$('tabI').onclick=()=>tab(true);
+$('setup').onclick=$('setup2').onclick=()=>$('dlg').showModal();
+$('close').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(base+'#');$('copy').textContent='Copied'}catch{$('copy').textContent='Press and hold the address to copy'}};
+$('meta').onchange=e=>{try{e.target.checked?localStorage.removeItem(KM):localStorage.setItem(KM,'1')}catch{}fill()};
+let prompt;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;$('install').hidden=false});
+$('install').onclick=async()=>{prompt?.prompt();await prompt?.userChoice;prompt=null;$('install').hidden=true};
+addEventListener('appinstalled',()=>{$('dlg').close();toast('Installed. Bookmark is now in your share menu.')});
+
+$('save').onclick=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(read(),null,1)],{type:'application/json'}));l.download='bookmark-backup.json';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9000)};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  try{
+    const got=JSON.parse(await e.target.files[0].text());if(!Array.isArray(got))throw 0;
+    const a=read(),have=new Set(a.map(x=>x.u));let n=0;
+    for(const g of got){const u=clean(g?.u);if(!u||have.has(u))continue;have.add(u);n++;
+      a.push({id:Date.now().toString(36)+n+Math.random().toString(36).slice(2,6),u,t:String(g.t||'').slice(0,300),p:pic(g.p),at:Number(g.at)||Date.now()})}
+    a.sort((x,y)=>y.at-x.at);write(a);draw();fill();$('dlg').close();toast(n===1?'1 link restored':n+' links restored');
+  }catch{$('dlg').close();toast("That file isn't a Bookmark backup.")}
+  e.target.value='';
+};
+
+/* A shared page arrives as ?url= / ?text= (Android) or after # (iPhone shortcut). */
+function arrive(){
+  const s=new URLSearchParams(location.search),h=location.hash.slice(1);
+  if(!h&&!s.has('url')&&!s.has('text')&&!s.has('title'))return false;
+  let raw=[s.get('url'),s.get('text'),s.get('title')].find(clean);
+  if(!raw&&h){raw=h;if(/^https?%3A/i.test(h))try{raw=decodeURIComponent(h)}catch{}}
+  const title=s.get('title');
+  history.replaceState(null,'',location.pathname);
+  save(raw,title&&title!==raw?title:'');return true;
+}
+addEventListener('hashchange',arrive);
+if(!arrive()){draw();fill()}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
