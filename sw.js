@@ -1,6 +1,6 @@
 // Keeps Bookmark working offline. Shared links arrive as ?url=...; the page is
 // always requested without that part, so the host never receives saved links.
-const SHELL = 'bookmark-shell-1', THUMBS = 'bookmark-thumbs-1';
+const SHELL = 'bookmark-shell-2', THUMBS = 'bookmark-thumbs-1';
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

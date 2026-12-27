@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Bookmark">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0a0a09;--red:#d9504c;--soft:#ff8a82;--ink:#f6f1f0;--dim:#b0a5a4;--line:#ffffff1f;
+:root{color-scheme:dark;--bg:#0a0a09;--ac:#c6b8eb;--on:#17131f;--ink:#f6f1f0;--dim:#b0a5a4;--line:#ffffff1f;
 --head:Anton,"Arial Narrow",Impact,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
@@ -21,14 +21,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 h1,h2,p,ul,ol{margin:0;padding:0;font-weight:400}ul{list-style:none}
 h1,h2{font-family:var(--head);text-transform:uppercase;letter-spacing:.01em;line-height:1.12}
 input{font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:#0000004d;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;height:48px;outline:0}
-input::placeholder{color:#968b8a}input:focus{border-color:var(--red);box-shadow:0 0 0 3px #d9504c33}
+input::placeholder{color:#968b8a}input:focus{border-color:var(--ac);box-shadow:0 0 0 3px #c6b8eb33}
 input[type=search]::-webkit-search-cancel-button{filter:invert(1)}
-:focus-visible{outline:2px solid var(--soft);outline-offset:2px}input:focus-visible{outline:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}input:focus-visible{outline:0}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 header{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:14px;display:flex;align-items:center;gap:12px}
 h1{font-size:34px;flex:1}
-.txt{min-height:44px;padding:0 6px;color:var(--soft);font-size:15px;font-weight:500}
+.txt{min-height:44px;padding:0 6px;color:var(--ac);font-size:15px;font-weight:500}
 main{flex:1;padding-bottom:20px}
 #find{margin-bottom:16px}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(158px,100%),1fr));gap:18px 12px}
@@ -40,32 +40,32 @@ main{flex:1;padding-bottom:20px}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:9px;font-size:15px;line-height:1.35;font-weight:500;overflow-wrap:anywhere}
 .s{display:block;margin-top:3px;font:13px/1.4 var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.new .pic{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.new .pic{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
 .x{position:absolute;top:0;right:0;width:44px;height:44px;display:grid;place-items:center}
 .x i{width:28px;height:28px;border-radius:50%;background:#0a0a09c7;border:1px solid #ffffff33;display:grid;place-items:center}
 .x svg{width:14px;height:14px}
 #empty{max-width:400px;margin:9vh auto 0;text-align:center}
-#empty svg{width:56px;height:56px;margin:0 auto 16px;color:var(--red);stroke-width:1.2}
+#empty svg{width:56px;height:56px;margin:0 auto 16px;color:var(--ac);stroke-width:1.2}
 #empty h2{font-size:28px;margin-bottom:8px}#empty p{color:var(--dim)}
 .btn{min-height:50px;padding:0 22px;border-radius:15px;font:17px var(--head);text-transform:uppercase;letter-spacing:.02em;border:1px solid var(--line);background:#ffffff0a}
-.red{background:#c23f3c;border-color:#ff8a8266;color:#fff}
+.main{background:var(--ac);border-color:var(--ac);color:var(--on)}
 #empty .btn{margin-top:20px}
 #add{position:sticky;bottom:0;background:linear-gradient(#0a0a0900,#0a0a09 24px);padding-top:24px;padding-bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px}
-#add button{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;border:1px solid #ff8a8266}
+#add button{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;border:1px solid var(--ac)}
 #toast{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:10px;min-height:48px;padding:2px 16px;border-radius:15px;background:#242120;border:1px solid #ffffff33}
 dialog{color:inherit;background:#141312;border:1px solid var(--line);border-radius:24px;width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:20px;overflow:auto}
 dialog::backdrop{background:#000000b3}
 dialog .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}.hd h2{flex:1;font-size:26px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
 .seg button{min-height:44px;border-radius:13px;border:1px solid var(--line);font-weight:500}
-.seg [aria-pressed=true]{background:#d9504c38;border-color:var(--red)}
-ol{padding-left:22px;display:grid;gap:10px}ol li::marker{color:var(--soft)}
+.seg [aria-pressed=true]{background:#c6b8eb38;border-color:var(--ac)}
+ol{padding-left:22px;display:grid;gap:10px}ol li::marker{color:var(--ac)}
 code{display:block;margin:6px 0;padding:10px 12px;border-radius:12px;background:#0000004d;border:1px solid var(--line);font:13px/1.5 var(--mono);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .note{color:var(--dim);font-size:14px;margin-top:14px}
 #install{width:100%;margin-bottom:14px}
 .set{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
 .set label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
-.set label input{width:24px;height:24px;accent-color:var(--red);flex:none}
+.set label input{width:24px;height:24px;accent-color:var(--ac);flex:none}
 .set .row{display:flex;gap:8px;margin-top:10px}.row .btn{flex:1;font-size:15px;padding:0 8px}
 </style></head><body>
 <div id="sky"></div>
@@ -78,16 +78,16 @@ code{display:block;margin:6px 0;padding:10px 12px;border-radius:12px;background:
     <svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>
     <h2>No links yet</h2>
     <p>Paste a link below, or set up your phone to save the page you're on from its share menu.</p>
-    <button class="btn red" id="setup2">Set up my phone</button>
+    <button class="btn main" id="setup2">Set up my phone</button>
   </div>
 </main>
-<form id="add" class="wrap"><input id="link" type="text" inputmode="url" placeholder="Paste a link" aria-label="Paste a link" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="red" aria-label="Save link"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></form>
+<form id="add" class="wrap"><input id="link" type="text" inputmode="url" placeholder="Paste a link" aria-label="Paste a link" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main" aria-label="Save link"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></form>
 <div id="toast" role="status" hidden></div>
 <dialog id="dlg" aria-labelledby="dt">
   <div class="hd"><h2 id="dt">Phone setup</h2><button class="txt" id="close">Close</button></div>
   <div class="seg"><button id="tabA" type="button">Android</button><button id="tabI" type="button">iPhone</button></div>
   <div id="android">
-    <button class="btn red" id="install" hidden>Install Bookmark</button>
+    <button class="btn main" id="install" hidden>Install Bookmark</button>
     <ol>
       <li>Open this page in Chrome. Tap the ⋮ menu, then <b>Add to Home screen</b> and <b>Install</b>.</li>
       <li>On any web page, tap the web address, then the share icon beside it.</li>
